@@ -6,6 +6,7 @@
 from dataclasses import dataclass
 from typing import Optional, Tuple
 import argparse
+import time
 from tabulate import tabulate
 
 import nfb
@@ -161,6 +162,43 @@ class GlsStream:
             continue
         if rst_path:
             self.input = 0
+
+    def gen_seek_channel(self, channel: int, timeout: float = 1.0) -> None:
+        """Make the next generated frame use the given channel.
+
+        The method runs the Generator with the increment 1 and min = max = channel until
+        it has generated enough frames to get the channel counter there from anywhere:
+        256 channel steps of burst_size + 1 frames each. The method restores the increment
+        and leaves the minimum and the maximum channel set to the channel. The path from
+        the Generator to the output stays enabled.
+
+        Warning:
+            The frames of this run go to the output, also to the channels between the
+            counter value and the channel.
+
+        Args:
+            channel: The channel of the next generated frame.
+            timeout: Seconds to wait for the frames.
+
+        Raises:
+            TimeoutError: The Generator did not generate the frames in time, e.g. the output
+                holds it off.
+        """
+        increment = self.gen.channel_increment
+        # The counter moves once per burst_size + 1 frames, at most 256 times.
+        frames = 256 * (self.gen.burst_size + 1)
+        self.gen.channel_increment = 1
+        start = self.gen.frame_count
+        self.gen_start(en_path=True, min_ch=channel, max_ch=channel)
+        deadline = time.monotonic() + timeout
+        # The frame counter is 32 bits wide and wraps in seconds at full speed.
+        while (self.gen.frame_count - start) % 2**32 < frames:
+            if time.monotonic() > deadline:
+                self.gen_stop()
+                self.gen.channel_increment = increment
+                raise TimeoutError(f"The Generator did not reach channel {channel} in {timeout} s")
+        self.gen_stop()
+        self.gen.channel_increment = increment
 
     # ############
     # Frame Player (not yet supported)

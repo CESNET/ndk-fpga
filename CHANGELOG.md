@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Calendar Versioning](https://calver.org/) (YYYY.MM.MICRO).
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format is required for commit messages.
 
+## [Unreleased]
+
+### Added
+- python: Added GlsStream.gen_seek_channel() to set the channel of the next frame of the MFB generator.
+
 ## [2026.12.0] - 2026-12-11
 
 ### Added
