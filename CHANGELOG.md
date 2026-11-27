@@ -11,6 +11,10 @@ and this project uses [Calendar Versioning](https://calver.org/) (YYYY.MM.MICRO)
 ### Added
 - python: Added GlsStream.gen_seek_channel() to set the channel of the next frame of the MFB generator.
 
+### Fixed
+- comp: Fixed MFB_GENERATOR_MI32 sending the MAC addresses written by the software reversed and putting the low bits of the masked source IP address in its first byte; the MAC and source IP mask registers hold the address as a number now, its most significant byte first on the wire (DevTree version 4).
+- python: Fixed MfbGenerator sending the MAC addresses reversed with generators older than version 4.
+
 ## [2026.12.0] - 2026-12-11
 
 ### Added

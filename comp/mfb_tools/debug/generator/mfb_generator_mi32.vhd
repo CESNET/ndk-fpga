@@ -37,6 +37,10 @@ use work.math_pack.all;
 -- - 0x28 - SRC IP address mask register
 -- - 0x2C - Flow control (source IP address mode)
 --
+-- The MAC address registers hold the address as a number. Its most significant byte is
+-- the first byte on the wire. E.g. 00:11:17:60:00:00 is 0x0011 in the high and 0x17600000
+-- in the low register.
+--
 -- **Register format**
 --
 -- - Channel increment register (0x08):
@@ -86,7 +90,9 @@ use work.math_pack.all;
 -- - random     : 1 = the index goes through a pseudo-random function.
 -- - burst_log2 : 2^burst_log2 consecutive packets get the same index.
 --
--- The source IP address mask (0x28) is applied last.
+-- The source IP address mask (0x28) is applied last. The masked address is a number, the
+-- same as the MAC addresses: its most significant byte is the first byte on the wire, e.g.
+-- index 1 is 0.0.0.1 and the mask 0x000000FF changes only the last byte.
 -- With per_pkt = 1, random = 0 and the mask set to 2^k-1, each window of
 -- 2^k * 2^burst_log2 packets contains each of the 2^k addresses.
 -- With random = 1, a window of 2^k * 2^burst_log2 packets contains about 63 % of the addresses.
@@ -168,9 +174,11 @@ architecture BEHAV of MFB_GENERATOR_MI32 is
     signal len_reg             : std_logic_vector(LENGTH_WIDTH-1 downto 0);
     signal cnt_reg             : std_logic_vector(PKT_CNT_WIDTH-1 downto 0);   -- counter output of the mfb_generator
     signal cnt_comb_reg_resize : std_logic_vector(63 downto 0);                -- resized cnt_reg signal, so that its width is 32 multiplied by 2, larger number then 2^64 is not expected
+    signal dmac_num_reg        : std_logic_vector(MAC_ADDR_WIDTH-1 downto 0);  -- dmac_high_reg and dmac_low_reg, the address as a number
     signal dmac_comb_reg       : std_logic_vector(MAC_ADDR_WIDTH-1 downto 0);  -- combines dmac_low_reg and dmac_high_reg signals for the mfb_generator input
     signal dmac_low_reg        : std_logic_vector(31 downto 0);                -- low bits of destination mac address
     signal dmac_high_reg       : std_logic_vector(MAC_ADDR_WIDTH-33 downto 0); -- high bits of destination mac address
+    signal smac_num_reg        : std_logic_vector(MAC_ADDR_WIDTH-1 downto 0);  -- smac_high_reg and smac_low_reg, the address as a number
     signal smac_comb_reg       : std_logic_vector(MAC_ADDR_WIDTH-1 downto 0);  -- combines smac_low_reg and smac_high_reg signals for the mfb_generator input
     signal smac_low_reg        : std_logic_vector(31 downto 0);                -- low bits of source mac address
     signal smac_high_reg       : std_logic_vector(MAC_ADDR_WIDTH-33 downto 0); -- high bits of source mac address
@@ -315,14 +323,18 @@ begin
         end if;
     end process;
 
-    dmac_comb_reg <= dmac_high_reg & dmac_low_reg;
+    -- the frame takes the first byte of the address from the lowest byte of the input
+    dmac_num_reg <= dmac_high_reg & dmac_low_reg;
+    dmac_rev_g : for i in 0 to MAC_ADDR_WIDTH/8-1 generate
+        dmac_comb_reg((i+1)*8-1 downto i*8) <= dmac_num_reg(MAC_ADDR_WIDTH-i*8-1 downto MAC_ADDR_WIDTH-(i+1)*8);
+    end generate;
 
     -- the default source MAC address is a common MAC address of our devices (00:11:17:60:00:00)
     smac_low_reg_p : process (CLK)
     begin
         if (rising_edge(CLK)) then
             if (RST = '1') then
-                smac_low_reg <= X"60171100";
+                smac_low_reg <= X"17600000";
             elsif ((smac_low_reg_sel = '1') and (MI_WR = '1')) then
                 smac_low_reg <= MI_DWR;
             end if;
@@ -333,14 +345,17 @@ begin
     begin
         if (rising_edge(CLK)) then
             if (RST = '1') then
-                smac_high_reg <= X"0000";
+                smac_high_reg <= X"0011";
             elsif ((smac_high_reg_sel = '1') and (MI_WR = '1')) then
                 smac_high_reg <= MI_DWR(MAC_ADDR_WIDTH-33 downto 0);
             end if;
         end if;
     end process;
 
-    smac_comb_reg <= smac_high_reg & smac_low_reg;
+    smac_num_reg <= smac_high_reg & smac_low_reg;
+    smac_rev_g : for i in 0 to MAC_ADDR_WIDTH/8-1 generate
+        smac_comb_reg((i+1)*8-1 downto i*8) <= smac_num_reg(MAC_ADDR_WIDTH-i*8-1 downto MAC_ADDR_WIDTH-(i+1)*8);
+    end generate;
 
     process (CLK)
     begin
