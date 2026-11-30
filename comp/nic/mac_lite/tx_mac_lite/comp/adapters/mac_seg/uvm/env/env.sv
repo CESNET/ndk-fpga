@@ -51,6 +51,8 @@ class env#(SEGMENTS, REGIONS, REGION_SIZE) extends uvm_env;
         m_env_rx_cfg.interface_name = "RX_MAC_SEQ_IF";
         m_env_rx_cfg.seq_cfg = new();
         m_env_rx_cfg.seq_cfg.probability_set(100, 100);
+        // MAC segmented interface does not allow gaps inside a frame
+        m_env_rx_cfg.seq_cfg.src_rdy_rule = uvm_logic_vector_array_mfb::config_sequence::MFB_SRC_RDY_STRICT;
         uvm_config_db#(uvm_logic_vector_array_mfb::config_item)::set(this, "m_env_rx", "m_config", m_env_rx_cfg);
         m_env_rx = uvm_logic_vector_array_mfb::env_rx#(
             REGIONS,
