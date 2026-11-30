@@ -1,0 +1,39 @@
+# hbm_unused.qsf: HBM pin assignments without the HBM controller
+# Copyright (C) DynaNIC Semiconductors, Ltd. - All Rights Reserved
+# Author: Tomas Fukac <fukac@dyna-nic.com>, 2026
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+# ==============================================================================
+# HBM top
+# ==============================================================================
+
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_REF_CLK
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_CATTRIP
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_TEMP
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_WSO
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_RESET_N
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_WRST_N
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_WRCK
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_SHIFTWR
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_CAPTUREWR
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_UPDATEWR
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_SELECTWIR
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_TOP_WSI
+
+# ==============================================================================
+# HBM bottom
+# ==============================================================================
+
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_REF_CLK
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_CATTRIP
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_TEMP
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_WSO
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_RESET_N
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_WRST_N
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_WRCK
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_SHIFTWR
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_CAPTUREWR
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_UPDATEWR
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_SELECTWIR
+set_instance_assignment -name VIRTUAL_PIN ON -to HBM_BOTTOM_WSI

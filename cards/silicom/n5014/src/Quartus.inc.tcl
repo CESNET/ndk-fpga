@@ -49,5 +49,7 @@ if {$MEM_PORTS == 0} {
 }
 if {$HBM_PORTS != 0} {
     set SYNTH_FLAGS(CONSTR) "$SYNTH_FLAGS(CONSTR) $CARD_BASE/constr/hbm.qsf"
+} else {
+    set SYNTH_FLAGS(CONSTR) "$SYNTH_FLAGS(CONSTR) $CARD_BASE/constr/hbm_unused.qsf"
 }
 set SYNTH_FLAGS(CONSTR) "$SYNTH_FLAGS(CONSTR) $CARD_BASE/constr/timing.sdc"
