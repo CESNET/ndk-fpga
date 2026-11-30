@@ -54,6 +54,7 @@ The behaviour of SRC_RDY when the word is not accepted (DST_RDY is low) is confi
 The default rule ``MFB_SRC_RDY_RELAXED`` allows SRC_RDY to fall, the withdrawn word is sent again later.
 The probability and length of the drop are set by ``src_rdy_drop_set()``.
 Set ``src_rdy_rule`` to ``MFB_SRC_RDY_STRICT`` if the component requires SRC_RDY to stay high until DST_RDY is high.
+The function ``set_pcie()`` sets ``MFB_SRC_RDY_STRICT`` automatically, because the PCIe stream does not allow gaps inside a frame.
 
 Example of a component which requires the strict rule:
 
