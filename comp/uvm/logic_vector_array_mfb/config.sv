@@ -103,5 +103,7 @@ class config_item extends uvm_object;
         end else begin
             seq_cfg.endpoint_type = config_sequence::PCIE;
         end
+        // PCIe stream does not allow gaps inside a frame
+        seq_cfg.src_rdy_rule = config_sequence::MFB_SRC_RDY_STRICT;
     endfunction
 endclass
