@@ -223,6 +223,10 @@ architecture FULL of FPGA is
     signal boot_mi_ardy           : std_logic;
     signal boot_mi_drdy           : std_logic;
 
+    signal pcie_clk               : std_logic;
+    signal pcie_reset             : std_logic;
+    signal pcie_ltssm             : std_logic_vector(6-1 downto 0);
+
 begin
 
     QSFP0_LED_B <= '0';
@@ -363,8 +367,9 @@ begin
         STATUS_LED_G            => open,
         STATUS_LED_R            => open,
 
-        PCIE_CLK                => open,
-        PCIE_RESET              => open,
+        PCIE_CLK                => pcie_clk,
+        PCIE_RESET              => pcie_reset,
+        PCIE_LTSSM              => pcie_ltssm,
 
         HBM_CLK                 => hbm_clk,
         HBM_RESET               => hbm_rst,
@@ -437,6 +442,10 @@ begin
         MI_DRD                   => boot_mi_drd,
         MI_ARDY                  => boot_mi_ardy,
         MI_DRDY                  => boot_mi_drdy,
+
+        PCIE_CLK                 => pcie_clk,
+        PCIE_RESET               => pcie_reset,
+        PCIE_LTSSM               => pcie_ltssm,
 
         QSPI_CSN_1V2             => QSPI_CSN_1V2,
         QSPI_D0                  => QSPI_D0,
