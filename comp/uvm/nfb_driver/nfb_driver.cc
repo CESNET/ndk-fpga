@@ -20,8 +20,17 @@
 #if defined NFB_PROTO_API_V1
 #include "nfb/ext/protobuf/v1/nfb.grpc.pb.h"
 namespace nfb_grpc = nfb::ext::protobuf::v1;
+// Async only for the methods this server handles. The others (LockSession since
+// nfb-framework 6.32) stay synchronous with the default Nfb::Service implementation,
+// which returns UNIMPLEMENTED, so the client skips component locking. With
+// Nfb::AsyncService an unrequested LockSession call would wait forever.
+using nfb_async_service_t =
+    nfb_grpc::Nfb::WithAsyncMethod_GetFdt<
+    nfb_grpc::Nfb::WithAsyncMethod_ReadComp<
+    nfb_grpc::Nfb::WithAsyncMethod_WriteComp<nfb_grpc::Nfb::Service>>>;
 #else
 #include "nfb_grpc.grpc.pb.h"
+using nfb_async_service_t = nfb_grpc::Nfb::AsyncService;
 #endif
 extern "C" {
 #include <libfdt.h>
@@ -37,7 +46,7 @@ public:
 protected :
     grpc::ServerContext ctx;
     status_t status;
-    nfb_grpc::Nfb::AsyncService * service;
+    nfb_async_service_t * service;
     grpc::ServerCompletionQueue* cq;
     req_base ** base_ptr;
     void * fdt;
@@ -51,7 +60,7 @@ public:
     {
     }
 
-    virtual void process_register(nfb_grpc::Nfb::AsyncService * service, grpc::ServerCompletionQueue* cq)
+    virtual void process_register(nfb_async_service_t * service, grpc::ServerCompletionQueue* cq)
     {
     }
 
@@ -101,7 +110,7 @@ public:
         //fdt = NULL;
     }
 
-    virtual void process_register(nfb_grpc::Nfb::AsyncService * service, grpc::ServerCompletionQueue* cq)
+    virtual void process_register(nfb_async_service_t * service, grpc::ServerCompletionQueue* cq)
     {
         this->cq = cq;
         this->service = service;
@@ -167,7 +176,7 @@ public:
     {
     }
 
-    virtual void process_register(nfb_grpc::Nfb::AsyncService * service, grpc::ServerCompletionQueue* cq)
+    virtual void process_register(nfb_async_service_t * service, grpc::ServerCompletionQueue* cq)
     {
         this->cq = cq;
         this->service = service;
@@ -258,7 +267,7 @@ public:
     {
     }
 
-    virtual void process_register(nfb_grpc::Nfb::AsyncService * service, grpc::ServerCompletionQueue* cq)
+    virtual void process_register(nfb_async_service_t * service, grpc::ServerCompletionQueue* cq)
     {
         this->cq = cq;
         this->service = service;
@@ -336,7 +345,7 @@ public:
 class nfb_server
 {
     public:
-        nfb_grpc::Nfb::AsyncService service;
+        nfb_async_service_t service;
         grpc::ServerBuilder builder;
         std::unique_ptr<grpc::Server> server;
         std::unique_ptr<grpc::ServerCompletionQueue> cq;
