@@ -171,6 +171,9 @@ entity PCIE_CORE is
         -- =====================================================================
         -- PCIe link up flag per PCIe endpoint
         PCIE_LINK_UP        : out std_logic_vector(PCIE_ENDPOINTS-1 downto 0);
+        -- PCIe LTSSM state per PCIe endpoint, encoded as in the R-Tile Hard IP (6'h11 is L0).
+        -- Only the RTILE architecture drives it, the other architectures output 0.
+        PCIE_LTSSM          : out slv_array_t(PCIE_ENDPOINTS-1 downto 0)(6-1 downto 0) := (others => (others => '0'));
         -- PCIe maximum payload size
         PCIE_MPS            : out slv_array_t(PCIE_ENDPOINTS-1 downto 0)(3-1 downto 0);
         -- PCIe maximum read request size
