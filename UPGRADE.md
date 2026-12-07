@@ -35,6 +35,35 @@ Known external users: `ndk-app-nic/build/nfb-200g2ql/app_constr.xdc` (the
 the property is lost). The NDK testbenches (`pcie_mod` UVM, `apps/minimal` cocotb)
 are updated.
 
+### `MISC_OUT_WIDTH` moved to `ndk_fpga_top_pkg`; `FPGA_COMMON` drives `MISC_OUT(5:4)`
+
+**What changed:** `MISC_OUT_WIDTH` is now generated into `ndk_fpga_top_pkg` with
+the value 6. `FPGA_COMMON` drives `MISC_OUT(4)` with a 300 MHz clock and
+`MISC_OUT(5)` with its reset.
+
+**How to migrate:** In the `fpga.vhd` of your card, remove the local
+`MISC_OUT_WIDTH` constant and use the one from `ndk_fpga_top_pkg`. If you keep a
+local constant, set it to at least 6. A smaller value fails the elaboration with
+an index out of range.
+
+### `CROSSBARX` with `USE_CLK2`: `RESET` must stay active for a minimum time
+
+**What changed:** With `USE_CLK2 = true` and `USE_CLK_ARB = false`, the data path
+in the `CLK2` domain has no reset. `RESET` must stay active for at least
+`3 + (RD_LATENCY + DATA_MUX_LAT + DATA_ROT_LAT + 1) / 2` cycles of `CLK`. A
+simulation assert checks this length.
+
+**How to migrate:** Check that the reset of every such `CROSSBARX` instance is
+long enough.
+
+### `FRAME_PACKER` removed
+
+**What changed:** The `FRAME_PACKER` component, its UVM verification and its
+documentation were removed. There is no replacement.
+
+**How to migrate:** Remove `FRAME_PACKER` from your `Modules.tcl`. If you still
+need it, keep a private copy from release 2026.9.0.
+
 ## 2026.9.0
 
 ### Stop using `combo_user_const`; put application constants into the new `ndk_app_pkg`
