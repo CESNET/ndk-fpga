@@ -5,7 +5,7 @@ instructions on how to adapt existing projects using older versions of this repo
 
 ---
 
-## Unreleased / Current `devel`
+## 2026.12.0
 
 ### AMD PCIe core: adapter, reset, configuration and Device Tree blocks moved to `axi_common_i`
 
