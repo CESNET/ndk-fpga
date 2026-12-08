@@ -341,6 +341,7 @@ begin
         cq_axi_user_tph_st_tag  <= CQ_AXI_USER(119-1 downto 103);
         cq_axi_user_sop(0)      <= CQ_AXI_USER(80);
         cq_axi_user_sop(1)      <= '0';
+        cq_axi_user_sop_ptr     <= (others => (others => '0'));
         CQ_MFB_SOF              <= cq_axi_user_sop;
         CQ_MFB_SOF_POS          <= (others => '0');
         cq_axi_user_fbe         <= "0000" & CQ_AXI_USER(4-1 downto 0);
@@ -367,6 +368,7 @@ begin
     axi_versal_512b_no_straddling_g: if (AXI_CQUSER_WIDTH = 231 and not STRADDLING) generate
         cq_axi_user_sop(0)      <= CQ_AXI_USER(80);
         cq_axi_user_sop(1)      <= '0';
+        cq_axi_user_sop_ptr     <= (others => (others => '0'));
         CQ_MFB_SOF              <= cq_axi_user_sop;
         CQ_MFB_SOF_POS          <= (others => '0');
         cq_axi_user_fbe         <= "0000" & CQ_AXI_USER(4-1 downto 0);
