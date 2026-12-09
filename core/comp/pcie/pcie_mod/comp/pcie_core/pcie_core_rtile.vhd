@@ -696,6 +696,7 @@ architecture RTILE of PCIE_CORE is
 
     signal pcie_link_up_comb        : std_logic_vector(PCIE_ENDPOINTS-1 downto 0);
     signal pcie_link_up_reg         : std_logic_vector(PCIE_ENDPOINTS-1 downto 0);
+    signal pcie_ltssm_slow          : slv_array_t(PCIE_ENDPOINTS-1 downto 0)(6-1 downto 0);
 
     signal pcie_cii_hdr_poisoned    : std_logic_vector(PCIE_ENDPOINTS-1 downto 0);
     signal pcie_cii_override_en     : std_logic_vector(PCIE_ENDPOINTS-1 downto 0) := (others => '0');
@@ -870,7 +871,7 @@ begin
                 p0_dl_up_o                   => open,                                   --                       .dl_up
                 p0_surprise_down_err_o       => open,                                   --                       .surprise_down_err
                 p0_dl_timer_update_o         => open,                                   --                       .dl_timer_update
-                p0_ltssm_state_delay_o       => open,                                   --                       .ltssm_state_delay
+                p0_ltssm_state_delay_o       => pcie_ltssm_slow(i*2),                   --                       .ltssm_state_delay
                 p0_ltssm_st_hipfifo_ovrflw_o => open,                                   --                       .ltssm_st_hipfifo_ovrflw
                 p0_app_xfer_pending_i        => '0',                                    --          p0_power_mgnt.app_xfer_pending
                 p0_pld_gp_status_i           => (others => '0'),                        --              p0_pld_gp.status
@@ -892,7 +893,7 @@ begin
                 p1_dl_up_o                   => open,                                     --                       .dl_up
                 p1_surprise_down_err_o       => open,                                     --                       .surprise_down_err
                 p1_dl_timer_update_o         => open,                                     --                       .dl_timer_update
-                p1_ltssm_state_delay_o       => open,                                     --                       .ltssm_state_delay
+                p1_ltssm_state_delay_o       => pcie_ltssm_slow(i*2+1),                   --                       .ltssm_state_delay
                 p1_ltssm_st_hipfifo_ovrflw_o => open,                                     --                       .ltssm_st_hipfifo_ovrflw
                 p1_app_xfer_pending_i        => '0',                                      --          p1_power_mgnt.app_xfer_pending
                 p1_pld_gp_status_i           => (others => '0'),                          --              p1_pld_gp.status
@@ -1093,7 +1094,7 @@ begin
                 p0_dl_up_o                   => open,                                 --                       .dl_up
                 p0_surprise_down_err_o       => open,                                 --                       .surprise_down_err
                 p0_dl_timer_update_o         => open,                                 --                       .dl_timer_update
-                p0_ltssm_state_delay_o       => open,                                 --                       .ltssm_state_delay
+                p0_ltssm_state_delay_o       => pcie_ltssm_slow(i),                   --                       .ltssm_state_delay
                 p0_ltssm_st_hipfifo_ovrflw_o => open,                                 --                       .ltssm_st_hipfifo_ovrflw
                 p0_app_xfer_pending_i        => '0',                                  --          p0_power_mgnt.app_xfer_pending
                 p0_pld_gp_status_i           => (others => '0'),                      --              p0_pld_gp.status
@@ -1260,7 +1261,7 @@ begin
                 p0_dl_up_o                   => open,                                 --                       .dl_up
                 p0_surprise_down_err_o       => open,                                 --                       .surprise_down_err
                 p0_dl_timer_update_o         => open,                                 --                       .dl_timer_update
-                p0_ltssm_state_delay_o       => open,                                 --                       .ltssm_state_delay
+                p0_ltssm_state_delay_o       => pcie_ltssm_slow(i),                   --                       .ltssm_state_delay
                 p0_ltssm_st_hipfifo_ovrflw_o => open,                                 --                       .ltssm_st_hipfifo_ovrflw
                 p0_app_xfer_pending_i        => '0',                                  --          p0_power_mgnt.app_xfer_pending
                 p0_pld_gp_status_i           => (others => '0'),                      --              p0_pld_gp.status
@@ -1686,6 +1687,24 @@ begin
         PCIE_EXT_TAG_EN(i)     <= pcie_std_cap_sync(i)(5);
         PCIE_RCB_SIZE(i)       <= pcie_std_cap_sync(i)(1);
         PCIE_10B_TAG_REQ_EN(i) <= pcie_std_cap_sync(i)(0);
+
+        ltssm_sync_i : entity work.ASYNC_BUS_HANDSHAKE
+        generic map (
+            DATA_WIDTH => 6
+        )
+        port map (
+            ACLK     => pcie_slow_clk(i),
+            ARST     => pcie_slow_rst(i),
+            ADATAIN  => pcie_ltssm_slow(i),
+            ASEND    => '1',
+            AREADY   => open,
+
+            BCLK     => pcie_clk(i),
+            BRST     => '0',
+            BDATAOUT => PCIE_LTSSM(i),
+            BLOAD    => '1',
+            BVALID   => open
+        );
     end generate;
 
     -- =========================================================================

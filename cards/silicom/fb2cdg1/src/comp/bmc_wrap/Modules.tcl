@@ -14,6 +14,7 @@ if {$ARCHGRP == "EMPTY"} {
 } else {
     # Paths
     set PMCI_FB2CDG1_BASE "$OFM_PATH/extra/ip-3rdparty/silicom/fb2cdg1"
+    set BUS_HANDSHAKE_BASE "$OFM_PATH/comp/base/async/bus_handshake"
 
     if ![file exists $PMCI_FB2CDG1_BASE/Modules.tcl] {
         puts "-----------------------------------------------------------------------------"
@@ -26,7 +27,8 @@ if {$ARCHGRP == "EMPTY"} {
     }
 
     # Components
-    lappend COMPONENTS [ list "PMCI_FB2CDG1" $PMCI_FB2CDG1_BASE "FULL"]
+    lappend COMPONENTS [ list "PMCI_FB2CDG1"        $PMCI_FB2CDG1_BASE  "FULL"]
+    lappend COMPONENTS [ list "ASYNC_BUS_HANDSHAKE" $BUS_HANDSHAKE_BASE "FULL"]
 
     # Files
     lappend MOD "$ENTITY_BASE/bmc_wrap.vhd"

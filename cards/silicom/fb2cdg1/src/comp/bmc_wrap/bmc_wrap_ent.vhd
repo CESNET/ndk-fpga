@@ -25,6 +25,11 @@ entity BMC_WRAP is
         MI_ARDY                  : out   std_logic;
         MI_DRDY                  : out   std_logic;
 
+        PCIE_CLK                 : in    std_logic;
+        PCIE_RESET               : in    std_logic;
+        -- PCIe LTSSM state, encoded as in the R-Tile Hard IP (6'h11 is L0), synchronous to PCIE_CLK.
+        PCIE_LTSSM               : in    std_logic_vector(6-1 downto 0);
+
         QSPI_CSN_1V2             : out    std_logic;
         QSPI_D0                  : inout  std_logic;
         QSPI_D1                  : inout  std_logic;

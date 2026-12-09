@@ -12,10 +12,29 @@ use work.type_pack.all;
 
 architecture FULL of BMC_WRAP is
 
-    signal qspi_data_out : std_logic_vector(4 - 1 downto 0);
-    signal qspi_data_oe  : std_logic_vector(4 - 1 downto 0);
+    signal qspi_data_out   : std_logic_vector(4 - 1 downto 0);
+    signal qspi_data_oe    : std_logic_vector(4 - 1 downto 0);
+    signal pcie_ltssm_sync : std_logic_vector(6 - 1 downto 0);
 
 begin
+
+    ltssm_sync_i : entity work.ASYNC_BUS_HANDSHAKE
+    generic map (
+        DATA_WIDTH => 6
+    )
+    port map (
+        ACLK     => PCIE_CLK,
+        ARST     => PCIE_RESET,
+        ADATAIN  => PCIE_LTSSM,
+        ASEND    => '1',
+        AREADY   => open,
+
+        BCLK     => CLK,
+        BRST     => RESET,
+        BDATAOUT => pcie_ltssm_sync,
+        BLOAD    => '1',
+        BVALID   => open
+    );
 
     -- BMC controller
     QSPI_D0 <= qspi_data_out(0) when qspi_data_oe(0) = '1' else 'Z';
@@ -62,7 +81,9 @@ begin
         SPI_EGRESS_MOSI                 => SPI_EGRESS_MOSI,
         SPI_EGRESS_CSN                  => SPI_EGRESS_CSN,
         SPI_EGRESS_SCLK                 => SPI_EGRESS_SCLK,
-        SPI_EGRESS_MISO                 => SPI_EGRESS_MISO
+        SPI_EGRESS_MISO                 => SPI_EGRESS_MISO,
+
+        PCIE_LTSSM                      => pcie_ltssm_sync
     );
 
 end architecture;

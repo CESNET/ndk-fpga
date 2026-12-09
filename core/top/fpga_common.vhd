@@ -248,6 +248,9 @@ entity FPGA_COMMON is
 
         PCIE_CLK                : out std_logic;
         PCIE_RESET              : out std_logic;
+        -- PCIe LTSSM state of PCIe endpoint 0, synchronous to PCIE_CLK.
+        -- It is encoded as in the R-Tile Hard IP (6'h11 is L0) and it is 0 for other PCIe Hard IPs.
+        PCIE_LTSSM              : out std_logic_vector(6-1 downto 0);
 
         BOOT_MI_CLK             : out std_logic;
         BOOT_MI_RESET           : out std_logic;
@@ -562,6 +565,7 @@ architecture FULL of FPGA_COMMON is
     signal rst_app                       : std_logic_vector(RESET_WIDTH-1 downto 0);
 
     signal pcie_link_up                  : std_logic_vector(PCIE_ENDPOINTS-1 downto 0);
+    signal pcie_ep_ltssm                 : slv_array_t(PCIE_ENDPOINTS-1 downto 0)(6-1 downto 0);
     signal dma_pcie_link_up              : std_logic_vector(PCIE_ENDPOINTS-1 downto 0);
     signal pcie_cfg_mps                  : slv_array_t(PCIE_ENDPOINTS-1 downto 0)(3-1 downto 0);
     signal pcie_cfg_mrrs                 : slv_array_t(PCIE_ENDPOINTS-1 downto 0)(3-1 downto 0);
@@ -941,6 +945,7 @@ begin
     -- usefull clocks for boot control in top-level
     PCIE_CLK    <= clk_pci(0);
     PCIE_RESET  <= rst_pci(0);
+    PCIE_LTSSM  <= pcie_ep_ltssm(0);
     MISC_OUT(0) <= clk_usr_x1;  -- 100 MHz
     MISC_OUT(1) <= rst_usr_x1(0);
     MISC_OUT(2) <= clk_usr_x2;  -- 200 MHz
@@ -1025,6 +1030,7 @@ begin
         PCIE_USER_CLK      => clk_pci,
         PCIE_USER_RESET    => rst_pci,
         PCIE_LINK_UP       => pcie_link_up,
+        PCIE_LTSSM         => pcie_ep_ltssm,
         PCIE_MPS           => pcie_cfg_mps,
         PCIE_MRRS          => pcie_cfg_mrrs,
 
