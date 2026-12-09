@@ -549,37 +549,43 @@ the PCIe IP RQ and RC interfaces.</p></td>
 <td><p>out</p></td>
 <td><p>PCIe link up flag per PCIe endpoint</p></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-pcie_mps"><td><p>PCIE_MPS</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-pcie_ltssm"><td><p>PCIE_LTSSM</p></td>
+<td><p>slv_array_t(PCIE_ENDPOINTS-1 downto 0)(6-1 downto 0)</p></td>
+<td><p>out</p></td>
+<td><p>PCIe LTSSM state per PCIe endpoint, encoded as in the R-Tile Hard IP (6’h11 is L0).
+Only the R-Tile PCIe core drives it, other PCIe cores output 0.</p></td>
+</tr>
+<tr class="row-odd" id="vhdl-portsignal-pcie-pcie_mps"><td><p>PCIE_MPS</p></td>
 <td><p>slv_array_t(PCIE_ENDPOINTS-1 downto 0)(3-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td><p>PCIe maximum payload size</p></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-pcie_mrrs"><td><p>PCIE_MRRS</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-pcie_mrrs"><td><p>PCIE_MRRS</p></td>
 <td><p>slv_array_t(PCIE_ENDPOINTS-1 downto 0)(3-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td><p>PCIe maximum read request size</p></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-pcie_ext_tag_en"><td><p>PCIE_EXT_TAG_EN</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-pcie_ext_tag_en"><td><p>PCIE_EXT_TAG_EN</p></td>
 <td><p>std_logic_vector(PCIE_ENDPOINTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td><p>PCIe extended tag enable (8-bit tag)</p></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-pcie_10b_tag_req_en"><td><p>PCIE_10B_TAG_REQ_EN</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-pcie_10b_tag_req_en"><td><p>PCIE_10B_TAG_REQ_EN</p></td>
 <td><p>std_logic_vector(PCIE_ENDPOINTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td><p>PCIe 10-bit tag requester enable</p></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-pcie_rcb_size"><td><p>PCIE_RCB_SIZE</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-pcie_rcb_size"><td><p>PCIE_RCB_SIZE</p></td>
 <td><p>std_logic_vector(PCIE_ENDPOINTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td><p>PCIe RCB size control</p></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-card_id"><td><p>CARD_ID</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-card_id"><td><p>CARD_ID</p></td>
 <td><p>slv_array_t(PCIE_ENDPOINTS-1 downto 0)(CARD_ID_WIDTH-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td><p>Card ID / PCIe Device Serial Number</p></td>
 </tr>
-<tr class="row-even"><td><p>=====</p></td>
+<tr class="row-odd"><td><p>=====</p></td>
 <td><p>DMA RQ MFB+MVB interface (PCIE_CLK or DMA_CLK)</p></td>
 <td><p>=====</p></td>
 <td><p>PTC ENABLE: MFB+MVB bus for transferring RQ PTC-DMA transactions.
@@ -590,67 +596,67 @@ specification, it does not allow gaps (SRC_RDY=0) inside transactions
 and requires that the first transaction in a word starts at byte 0.
 MFB bus is clocked at PCIE_CLK.</p></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mfb_data"><td><p>DMA_RQ_MFB_DATA</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mfb_data"><td><p>DMA_RQ_MFB_DATA</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RQ_MFB_REGIONS*RQ_MFB_REGION_SIZE*RQ_MFB_BLOCK_SIZE*RQ_MFB_ITEM_WIDTH-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mfb_meta"><td><p>DMA_RQ_MFB_META</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mfb_meta"><td><p>DMA_RQ_MFB_META</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RQ_MFB_REGIONS*PCIE_RQ_META_WIDTH-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mfb_sof"><td><p>DMA_RQ_MFB_SOF</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mfb_sof"><td><p>DMA_RQ_MFB_SOF</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RQ_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mfb_eof"><td><p>DMA_RQ_MFB_EOF</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mfb_eof"><td><p>DMA_RQ_MFB_EOF</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RQ_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mfb_sof_pos"><td><p>DMA_RQ_MFB_SOF_POS</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mfb_sof_pos"><td><p>DMA_RQ_MFB_SOF_POS</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RQ_MFB_REGIONS*max(1,log2(RQ_MFB_REGION_SIZE))-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mfb_eof_pos"><td><p>DMA_RQ_MFB_EOF_POS</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mfb_eof_pos"><td><p>DMA_RQ_MFB_EOF_POS</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RQ_MFB_REGIONS*max(1,log2(RQ_MFB_REGION_SIZE*RQ_MFB_BLOCK_SIZE))-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mfb_src_rdy"><td><p>DMA_RQ_MFB_SRC_RDY</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mfb_src_rdy"><td><p>DMA_RQ_MFB_SRC_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mfb_dst_rdy"><td><p>DMA_RQ_MFB_DST_RDY</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mfb_dst_rdy"><td><p>DMA_RQ_MFB_DST_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mvb_data"><td><p>DMA_RQ_MVB_DATA</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mvb_data"><td><p>DMA_RQ_MVB_DATA</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RQ_MFB_REGIONS*DMA_UPHDR_WIDTH-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mvb_vld"><td><p>DMA_RQ_MVB_VLD</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mvb_vld"><td><p>DMA_RQ_MVB_VLD</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RQ_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mvb_src_rdy"><td><p>DMA_RQ_MVB_SRC_RDY</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mvb_src_rdy"><td><p>DMA_RQ_MVB_SRC_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rq_mvb_dst_rdy"><td><p>DMA_RQ_MVB_DST_RDY</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rq_mvb_dst_rdy"><td><p>DMA_RQ_MVB_DST_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>=====</p></td>
+<tr class="row-even"><td><p>=====</p></td>
 <td><p>DMA RC MFB+MVB interface (PCIE_CLK or DMA_CLK)</p></td>
 <td><p>=====</p></td>
 <td><p>PTC ENABLE: MFB+MVB bus for transferring RC PTC-DMA transactions.
@@ -661,67 +667,67 @@ specification, it does not allow gaps (SRC_RDY=0) inside transactions
 and requires that the first transaction in a word starts at byte 0.
 MFB bus is clocked at PCIE_CLK.</p></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mfb_data"><td><p>DMA_RC_MFB_DATA</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mfb_data"><td><p>DMA_RC_MFB_DATA</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RC_MFB_REGIONS*RC_MFB_REGION_SIZE*RC_MFB_BLOCK_SIZE*RC_MFB_ITEM_WIDTH-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mfb_meta"><td><p>DMA_RC_MFB_META</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mfb_meta"><td><p>DMA_RC_MFB_META</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RC_MFB_REGIONS*PCIE_RC_META_WIDTH-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mfb_sof"><td><p>DMA_RC_MFB_SOF</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mfb_sof"><td><p>DMA_RC_MFB_SOF</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RC_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mfb_eof"><td><p>DMA_RC_MFB_EOF</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mfb_eof"><td><p>DMA_RC_MFB_EOF</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RC_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mfb_sof_pos"><td><p>DMA_RC_MFB_SOF_POS</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mfb_sof_pos"><td><p>DMA_RC_MFB_SOF_POS</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RC_MFB_REGIONS*max(1,log2(RC_MFB_REGION_SIZE))-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mfb_eof_pos"><td><p>DMA_RC_MFB_EOF_POS</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mfb_eof_pos"><td><p>DMA_RC_MFB_EOF_POS</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RC_MFB_REGIONS*max(1,log2(RC_MFB_REGION_SIZE*RC_MFB_BLOCK_SIZE))-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mfb_src_rdy"><td><p>DMA_RC_MFB_SRC_RDY</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mfb_src_rdy"><td><p>DMA_RC_MFB_SRC_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mfb_dst_rdy"><td><p>DMA_RC_MFB_DST_RDY</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mfb_dst_rdy"><td><p>DMA_RC_MFB_DST_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mvb_data"><td><p>DMA_RC_MVB_DATA</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mvb_data"><td><p>DMA_RC_MVB_DATA</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RC_MFB_REGIONS*DMA_DOWNHDR_WIDTH-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mvb_vld"><td><p>DMA_RC_MVB_VLD</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mvb_vld"><td><p>DMA_RC_MVB_VLD</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(RC_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mvb_src_rdy"><td><p>DMA_RC_MVB_SRC_RDY</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mvb_src_rdy"><td><p>DMA_RC_MVB_SRC_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_rc_mvb_dst_rdy"><td><p>DMA_RC_MVB_DST_RDY</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_rc_mvb_dst_rdy"><td><p>DMA_RC_MVB_DST_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>=====</p></td>
+<tr class="row-odd"><td><p>=====</p></td>
 <td><p>DMA CQ MFB interface - DMA-BAR (PCIE_CLK)</p></td>
 <td><p>=====</p></td>
 <td><p>MFB bus for transferring CQ DMA-BAR PCIe transactions (format
@@ -729,47 +735,47 @@ according to the PCIe IP used). Compared to the standard MFB
 specification, it does not allow gaps (SRC_RDY=0) inside transactions
 and requires that the first transaction in a word starts at byte 0.</p></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cq_mfb_data"><td><p>DMA_CQ_MFB_DATA</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_cq_mfb_data"><td><p>DMA_CQ_MFB_DATA</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CQ_MFB_REGIONS*CQ_MFB_REGION_SIZE*CQ_MFB_BLOCK_SIZE*CQ_MFB_ITEM_WIDTH-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_cq_mfb_meta"><td><p>DMA_CQ_MFB_META</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cq_mfb_meta"><td><p>DMA_CQ_MFB_META</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CQ_MFB_REGIONS*PCIE_CQ_META_WIDTH-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cq_mfb_sof"><td><p>DMA_CQ_MFB_SOF</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_cq_mfb_sof"><td><p>DMA_CQ_MFB_SOF</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CQ_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_cq_mfb_eof"><td><p>DMA_CQ_MFB_EOF</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cq_mfb_eof"><td><p>DMA_CQ_MFB_EOF</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CQ_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cq_mfb_sof_pos"><td><p>DMA_CQ_MFB_SOF_POS</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_cq_mfb_sof_pos"><td><p>DMA_CQ_MFB_SOF_POS</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CQ_MFB_REGIONS*max(1,log2(CQ_MFB_REGION_SIZE))-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_cq_mfb_eof_pos"><td><p>DMA_CQ_MFB_EOF_POS</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cq_mfb_eof_pos"><td><p>DMA_CQ_MFB_EOF_POS</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CQ_MFB_REGIONS*max(1,log2(CQ_MFB_REGION_SIZE*CQ_MFB_BLOCK_SIZE))-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cq_mfb_src_rdy"><td><p>DMA_CQ_MFB_SRC_RDY</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_cq_mfb_src_rdy"><td><p>DMA_CQ_MFB_SRC_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_cq_mfb_dst_rdy"><td><p>DMA_CQ_MFB_DST_RDY</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cq_mfb_dst_rdy"><td><p>DMA_CQ_MFB_DST_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>=====</p></td>
+<tr class="row-even"><td><p>=====</p></td>
 <td><p>PCIE CC MFB interface - DMA-BAR (PCIE_CLK)</p></td>
 <td><p>=====</p></td>
 <td><p>MFB bus for transferring CC DMA-BAR PCIe transactions (format
@@ -777,193 +783,193 @@ according to the PCIe IP used). Compared to the standard MFB
 specification, it does not allow gaps (SRC_RDY=0) inside transactions
 and requires that the first transaction in a word starts at byte 0.</p></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_cc_mfb_data"><td><p>DMA_CC_MFB_DATA</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cc_mfb_data"><td><p>DMA_CC_MFB_DATA</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CC_MFB_REGIONS*CC_MFB_REGION_SIZE*CC_MFB_BLOCK_SIZE*CC_MFB_ITEM_WIDTH-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cc_mfb_meta"><td><p>DMA_CC_MFB_META</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_cc_mfb_meta"><td><p>DMA_CC_MFB_META</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CC_MFB_REGIONS*PCIE_CC_META_WIDTH-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_cc_mfb_sof"><td><p>DMA_CC_MFB_SOF</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cc_mfb_sof"><td><p>DMA_CC_MFB_SOF</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CC_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cc_mfb_eof"><td><p>DMA_CC_MFB_EOF</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_cc_mfb_eof"><td><p>DMA_CC_MFB_EOF</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CC_MFB_REGIONS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_cc_mfb_sof_pos"><td><p>DMA_CC_MFB_SOF_POS</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cc_mfb_sof_pos"><td><p>DMA_CC_MFB_SOF_POS</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CC_MFB_REGIONS*max(1,log2(CC_MFB_REGION_SIZE))-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cc_mfb_eof_pos"><td><p>DMA_CC_MFB_EOF_POS</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_cc_mfb_eof_pos"><td><p>DMA_CC_MFB_EOF_POS</p></td>
 <td><p>slv_array_t(DMA_PORTS-1 downto 0)(CC_MFB_REGIONS*max(1,log2(CC_MFB_REGION_SIZE*CC_MFB_BLOCK_SIZE))-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-dma_cc_mfb_src_rdy"><td><p>DMA_CC_MFB_SRC_RDY</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cc_mfb_src_rdy"><td><p>DMA_CC_MFB_SRC_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-dma_cc_mfb_dst_rdy"><td><p>DMA_CC_MFB_DST_RDY</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-dma_cc_mfb_dst_rdy"><td><p>DMA_CC_MFB_DST_RDY</p></td>
 <td><p>std_logic_vector(DMA_PORTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p>=====</p></td>
+<tr class="row-odd"><td><p>=====</p></td>
 <td><p>MI32 interfaces (MI_CLK)</p></td>
 <td><p>=====</p></td>
 <td><p>MI - Root of the MI32 bus tree for each PCIe endpoint (connection to the MTC)
 MI_DBG - MI interface to PCIe registers (currently only debug registers)</p></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_clk"><td><p>MI_CLK</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_clk"><td><p>MI_CLK</p></td>
 <td><p>std_logic</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_reset"><td><p>MI_RESET</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_reset"><td><p>MI_RESET</p></td>
 <td><p>std_logic</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_dwr"><td><p>MI_DWR</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_dwr"><td><p>MI_DWR</p></td>
 <td><p>slv_array_t     (PCIE_ENDPOINTS-1 downto 0)(32-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_addr"><td><p>MI_ADDR</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_addr"><td><p>MI_ADDR</p></td>
 <td><p>slv_array_t     (PCIE_ENDPOINTS-1 downto 0)(32-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_be"><td><p>MI_BE</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_be"><td><p>MI_BE</p></td>
 <td><p>slv_array_t     (PCIE_ENDPOINTS-1 downto 0)(32/8-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_rd"><td><p>MI_RD</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_rd"><td><p>MI_RD</p></td>
 <td><p>std_logic_vector(PCIE_ENDPOINTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_wr"><td><p>MI_WR</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_wr"><td><p>MI_WR</p></td>
 <td><p>std_logic_vector(PCIE_ENDPOINTS-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_drd"><td><p>MI_DRD</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_drd"><td><p>MI_DRD</p></td>
 <td><p>slv_array_t     (PCIE_ENDPOINTS-1 downto 0)(32-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_ardy"><td><p>MI_ARDY</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_ardy"><td><p>MI_ARDY</p></td>
 <td><p>std_logic_vector(PCIE_ENDPOINTS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_drdy"><td><p>MI_DRDY</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_drdy"><td><p>MI_DRDY</p></td>
 <td><p>std_logic_vector(PCIE_ENDPOINTS-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_dbg_dwr"><td><p>MI_DBG_DWR</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_dbg_dwr"><td><p>MI_DBG_DWR</p></td>
 <td><p>std_logic_vector(32-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_dbg_addr"><td><p>MI_DBG_ADDR</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_dbg_addr"><td><p>MI_DBG_ADDR</p></td>
 <td><p>std_logic_vector(32-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_dbg_be"><td><p>MI_DBG_BE</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_dbg_be"><td><p>MI_DBG_BE</p></td>
 <td><p>std_logic_vector(32/8-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_dbg_rd"><td><p>MI_DBG_RD</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_dbg_rd"><td><p>MI_DBG_RD</p></td>
 <td><p>std_logic</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_dbg_wr"><td><p>MI_DBG_WR</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_dbg_wr"><td><p>MI_DBG_WR</p></td>
 <td><p>std_logic</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_dbg_drd"><td><p>MI_DBG_DRD</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_dbg_drd"><td><p>MI_DBG_DRD</p></td>
 <td><p>std_logic_vector(32-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_dbg_ardy"><td><p>MI_DBG_ARDY</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_dbg_ardy"><td><p>MI_DBG_ARDY</p></td>
 <td><p>std_logic</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_dbg_drdy"><td><p>MI_DBG_DRDY</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_dbg_drdy"><td><p>MI_DBG_DRDY</p></td>
 <td><p>std_logic</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_telem_dwr"><td><p>MI_TELEM_DWR</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_telem_dwr"><td><p>MI_TELEM_DWR</p></td>
 <td><p>std_logic_vector(32-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td><p>MI_TELEM - MI interface to the PCIe telemetry registers</p></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_telem_addr"><td><p>MI_TELEM_ADDR</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_telem_addr"><td><p>MI_TELEM_ADDR</p></td>
 <td><p>std_logic_vector(32-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_telem_be"><td><p>MI_TELEM_BE</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_telem_be"><td><p>MI_TELEM_BE</p></td>
 <td><p>std_logic_vector(32/8-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_telem_rd"><td><p>MI_TELEM_RD</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_telem_rd"><td><p>MI_TELEM_RD</p></td>
 <td><p>std_logic</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_telem_wr"><td><p>MI_TELEM_WR</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_telem_wr"><td><p>MI_TELEM_WR</p></td>
 <td><p>std_logic</p></td>
 <td><p>in</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_telem_drd"><td><p>MI_TELEM_DRD</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_telem_drd"><td><p>MI_TELEM_DRD</p></td>
 <td><p>std_logic_vector(32-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-mi_telem_ardy"><td><p>MI_TELEM_ARDY</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-mi_telem_ardy"><td><p>MI_TELEM_ARDY</p></td>
 <td><p>std_logic</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-mi_telem_drdy"><td><p>MI_TELEM_DRDY</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-mi_telem_drdy"><td><p>MI_TELEM_DRDY</p></td>
 <td><p>std_logic</p></td>
 <td><p>out</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p>=====</p></td>
+<tr class="row-even"><td><p>=====</p></td>
 <td><p>MISC SIGNALS (the clock signal is not defined)</p></td>
 <td><p>=====</p></td>
 <td><p>=====</p></td>
 </tr>
-<tr class="row-even" id="vhdl-portsignal-pcie-misc_top2pcie"><td><p>MISC_TOP2PCIE</p></td>
+<tr class="row-odd" id="vhdl-portsignal-pcie-misc_top2pcie"><td><p>MISC_TOP2PCIE</p></td>
 <td><p>slv_array_t(PCIE_ENDPOINTS-1 downto 0)(MISC_TOP2PCIE_WIDTH-1 downto 0)</p></td>
 <td><p>in</p></td>
 <td><p>Optional signal for MISC connection from Top-Level FPGA design to PCIE core.</p></td>
 </tr>
-<tr class="row-odd" id="vhdl-portsignal-pcie-misc_pcie2top"><td><p>MISC_PCIE2TOP</p></td>
+<tr class="row-even" id="vhdl-portsignal-pcie-misc_pcie2top"><td><p>MISC_PCIE2TOP</p></td>
 <td><p>slv_array_t(PCIE_ENDPOINTS-1 downto 0)(MISC_PCIE2TOP_WIDTH-1 downto 0)</p></td>
 <td><p>out</p></td>
 <td><p>Optional signal for MISC connection from PCIE core to Top-Level FPGA design.</p></td>
