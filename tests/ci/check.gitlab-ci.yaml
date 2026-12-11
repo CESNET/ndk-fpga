@@ -33,9 +33,7 @@ pycodestyle:
     entrypoint: [""]
   before_script:
     - source env.sh
-    - pip install uv # get a package manager that can just install dependencies
-    - uv pip install --system -r python/ofm/pyproject.toml --extra test
-    - mypy python/ofm --config-file=python/ofm/pyproject.toml --install-types --non-interactive
+    - sh tests/ci/pycodestyle_setup.sh
   script:
     - sh tests/ci/pycodestyle.sh
 

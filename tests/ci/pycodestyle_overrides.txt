@@ -1,0 +1,3 @@
+# The build of nfb needs the nfb-framework libraries, so uv does not install it.
+# tests/ci/pycodestyle_setup.sh installs only the Python files of nfb with type hints.
+nfb; sys_platform == 'never'

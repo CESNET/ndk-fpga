@@ -29,9 +29,7 @@ jobs:
           python-version: "3.11"
       - run: |
           source env.sh
-          pip install uv
-          uv pip install --system -r python/ofm/pyproject.toml --extra test
-          mypy python/ofm --config-file=python/ofm/pyproject.toml --install-types --non-interactive
+          sh tests/ci/pycodestyle_setup.sh
           sh tests/ci/pycodestyle.sh
 
   commitlint:
