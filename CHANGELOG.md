@@ -6,49 +6,91 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project uses [Calendar Versioning](https://calver.org/) (YYYY.MM.MICRO).
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format is required for commit messages.
 
-## [Unreleased]
+## [2026.12.0] - 2026-12-11
 
 ### Added
+- app: Added the DRAM Packet Capture application for the N6010 card, which stores network packets in DDR memory before DMA.
+- build: Added SYNTH_FLAGS(IP_REPO_PATHS) to set custom IP repositories for Vivado block designs.
+- build: Added SYNTH_FLAGS(BITSTREAM) = COMBINE_DBMC to combine the Vivado PDI file with the DBMC ELF file (Alveo V80).
+- build: Added Tcl procedures that show decoded MFB and MVB buses in the Questa wave window.
 - cards: Added HBM2E support on FB2CDG1 card.
+- cards: Added the PCIe LTSSM state to the BMC on FB2CDG1 card.
+- ci: Added GitHub Actions that run the code style and commit message checks of the GitLab CI on pull requests.
+- cocotb: Added the SAXISDriver, SAXISMonitor and SAXISProtocolChecker for Segmented AXI-Stream to cocotbext.
+- cocotb: Added support for alternative signal names to MvbBus in cocotbext.
+- cocotb: Added an experimental packet parser that uses Wireshark (pyshark) to cocotbext.
 - comp: Added converter AXI4LITE2MI for conversion from AXI4-Lite to MI.
-- comp: Added PS access controller VERSAL_PS_CTRL for Versal FPGAs
+- comp: Added PS access controller VERSAL_PS_CTRL for Versal FPGAs.
 - comp: Added generic ITEM_WIDTH to AXIS_PIPE for TKEEP of non-byte items.
-- core: Added support for the Versal CPM5 PCIe endpoint (Gen3x16, Gen4x16, Gen5x8x8).
 - comp: Added AXIS_ETH_PARSER_GEN with a configurable list of protocols, optional register stages and parsing of QinQ, MPLS, IPv6 and IPv6 extension headers.
 - comp: Added AXIS_SLR_CROSSING for AXI-Stream paths between super logic regions.
+- comp: Added RX_MAC_LITE_ADAPTER_SAXIS and TX_MAC_LITE_ADAPTER_SAXIS for the Segmented AXI-Stream interface of DCMAC.
+- comp: Added generics STORED_EOF_EN and PKT_SIZE_MAX to MFB_MERGER_GEN; with STORED_EOF_EN, an input joins the arbitration only when its whole frame is in the input FIFO.
+- comp: Added generics IN_FIFO_DEPTH and STORED_EOF_EN to MFB_MERGER_SIMPLE_GEN; with STORED_EOF_EN, the merger starts a packet only when its end is in the input FIFO.
+- comp: Added per-packet source IP flows to the MFB generator (flow control register 0x2C, DevTree version 3).
+- comp: Added generic HIP_CPL_UNITS to PTC to send a read request only when its response fits in the completion buffer of the PCIe Hard IP; TELEM_PTC_BRAKE(3) shows when this stops the reads.
+- core: Added support for the Versal CPM5 PCIe endpoint (Gen3x16, Gen4x16, Gen5x8x8).
 - core: Added HBM2E NoC IP templates.
+- core: Added an IP template for the H-Tile PCIe IP.
+- core: Added the 300 MHz user clock and its reset to MISC_OUT of FPGA_COMMON (see UPGRADE.md).
+- core: Added an assert that stops the elaboration on an unsupported R-Tile mode of PCIE_CORE.
+- core: Added output PCIE_LTSSM with the LTSSM state of the R-Tile PCIe Hard IP to PCIE_CORE, PCIE and FPGA_COMMON; other PCIe cores output 0.
+- docs: Added CONTRIBUTING.md with the rules for contributions and the process for GitHub pull requests.
+- python: Added measure() and summarize() to the PCIe telemetry module.
+- sw: Added the swloop mode, the bit-reversed channel option and the PCIe telemetry option to the GLS scripts.
 - uvm: Added Versal CPM5 512b and 1024b interfaces to the PCIE_AXI agent and Versal combinations to the PCIE_MOD UVM verification.
+- uvm: Added the ndk_array_cmp_wildcard macro to compare unpacked arrays with wildcards.
 
 ### Changed
-- comp: Changed DMA_CALYPTE to give each of its blocks its own copy of the reset.
-- comp: Changed FREQUENCY_METER to register the reset of each measured clock domain.
-- comp: Changed TX_DMA_CALYPTE to store the frame pointer of Peer-to-Peer DMA headers in bytes, which shortens the read path of the header FIFO.
-- comp: Changed TX_DMA_CALYPTE to read the DMA headers through two prefetch registers, which removes the header FIFO memory from the read address path of the transaction buffer.
-- core: Changed the DMA Calypte wrapper to give the test core and the PCIe MFB pipes their own copies of the reset.
-- core: Changed the DMA Calypte wrapper to include the DMA test core only when DMA_DEBUG_ENABLE is set.
-- uvm: Changed MVB RX sequences to randomly drop SRC_RDY while DST_RDY is low; the previous behaviour can be selected by `src_rdy_rule = MVB_SRC_RDY_STRICT` in the logic_vector_mvb sequence config and `SRC_RDY_STRICT` parameter of `mvb_property`.
-- uvm: Changed MFB RX sequences to randomly drop SRC_RDY while DST_RDY is low; the previous behaviour can be selected by `src_rdy_rule = MFB_SRC_RDY_STRICT` in the logic_vector_array_mfb sequence config and `SRC_RDY_STRICT` parameter of `mfb_property`.
-- ver: Changed legacy `MvbDriver` and `MfbDriver` to randomly drop SRC_RDY while DST_RDY is low; the previous behaviour can be selected by `srcRdyRule = MVB_SRC_RDY_STRICT` / `MFB_SRC_RDY_STRICT`.
+- build: Changed the required Quartus Prime Pro version to 26.1.
 - cards: Changed HBM clock to 300 MHz with a reset controller on N5014 card.
 - cards: Raised Quartus placement effort on N5014 card.
-- core: Moved the PCIe adapter, reset, configuration and Device Tree blocks of the AMD PCIE_CORE into axi_common_i (see UPGRADE.md).
-- cards: Changed the P-Tile PCIe user clock on N6010 and IA-420F cards to 400 MHz when DMA Calypte is used.
+- cards: Changed the P-Tile PCIe user clock on N6010 and IA-420F cards to 500 MHz; with DMA Calypte it stays at 400 MHz.
+- cards: Changed PD-FALCON card to generate the H-Tile PCIe IP from Tcl, so the first build needs no manual steps.
+- ci: Changed the pycodestyle job to install the Python packages only from PyPI, the same way on GitLab and GitHub.
+- comp: Changed FREQUENCY_METER to register the reset of each measured clock domain.
 - comp: Changed AXIS_ETH_PARSER to select all bytes of a header with one multiplexer to reduce the logic and shorten the critical path.
+- comp: Changed PTC to start two PCIe transactions in one MFB word on R-Tile.
+- comp: Changed the PTC Header-Data Merger to shorten its critical path and added a TX FIFO to its output.
+- comp: Changed MFB_CHECKSUM_L4 to use a deeper pseudoheader FIFO, so it keeps full throughput with 32 items per region.
+- comp: Changed CROSSBARX with USE_CLK2 to remove the reset from the CLK2 data path and to add multicycle constraints; RESET must now stay active for a minimum time (see UPGRADE.md).
+- core: Moved the PCIe adapter, reset, configuration and Device Tree blocks of the AMD PCIE_CORE into axi_common_i (see UPGRADE.md).
+- core: Changed the DMA Calypte wrapper to give the test core and the PCIe MFB pipes their own copies of the reset.
+- core: Changed the DMA Calypte wrapper to include the DMA test core only when DMA_DEBUG_ENABLE is set.
+- core: Changed network_mod_logic to remove the input FIFOs of the RX MFB merger, because each RX_MAC_LITE already has a buffer.
+- dma: Changed DMA_CALYPTE to give each of its blocks its own copy of the reset.
+- dma: Changed TX_DMA_CALYPTE to store the frame pointer of Peer-to-Peer DMA headers in bytes, which shortens the read path of the header FIFO.
+- dma: Changed TX_DMA_CALYPTE to read the DMA headers through two prefetch registers, which removes the header FIFO memory from the read address path of the transaction buffer.
+- dma: Changed DMA Medusa to use a larger RX input buffer, so frames up to 16383 B keep full throughput.
+- sw: Renamed dma_throughput_sweep.py to gls_throughput_sweep.py; it now also measures traffic over the Ethernet loopback.
+- sw: Changed the GLS scripts to run the NDP tools with -P and -I 0; the --ndp_sleep option restores the old mode.
+- uvm: Changed MVB RX sequences to randomly drop SRC_RDY while DST_RDY is low; the previous behavior can be selected by `src_rdy_rule = MVB_SRC_RDY_STRICT` in the logic_vector_mvb sequence config and `SRC_RDY_STRICT` parameter of `mvb_property`.
+- uvm: Changed MFB RX sequences to randomly drop SRC_RDY while DST_RDY is low; the previous behavior can be selected by `src_rdy_rule = MFB_SRC_RDY_STRICT` in the logic_vector_array_mfb sequence config and `SRC_RDY_STRICT` parameter of `mfb_property`. `set_pcie()` selects `MFB_SRC_RDY_STRICT`, because PCIe streams do not allow gaps inside a frame.
+- ver: Changed legacy `MvbDriver` and `MfbDriver` to randomly drop SRC_RDY while DST_RDY is low; the previous behavior can be selected by `srcRdyRule = MVB_SRC_RDY_STRICT` / `MFB_SRC_RDY_STRICT`.
 
 ### Removed
-- comp: Removed FRAME_PACKER component.
+- comp: Removed FRAME_PACKER component (see UPGRADE.md).
+- comp: Removed AXIS_ETH_PARSER_UNIT and the slv conversion functions of extracted headers from the AXIS_ETH_PARSER package.
 
 ### Fixed
-- cards: Fixed DDR_PORTS derivation from MEM_PORTS on N5014 card.
-- comp: Fixed CNT_MULTI_MEMX adding a pending increment to another channel's value when a reset was requested without a read.
-- core: Fixed TX path getting stuck and RX receiving errored frames in E-Tile 10G/25G network module after the TX PLL lock loss of the clock master channel (e.g. PMA loopback switching on channel 0).
-- core: Fixed Device Tree generation and MI access of the second PCIe endpoint with PCIE_CORE_DEBUG_ENABLE.
-- uvm: Fixed tuser positions of the 256b CQ last_be and of the is_sop/is_eop pointers without straddling in the PCIE_AXI agent.
 - build: Fixed the nvc-sim target ignoring the GENERICS variable.
+- build: Fixed Quartus builds reusing a generated IP after its parameters changed (for example another DMA_TYPE).
+- build: Fixed multi_ver and multi_synth passing when a combination could not be created, and parameters leaking between combinations.
+- cards: Fixed DDR_PORTS derivation from MEM_PORTS on N5014 card.
+- cards: Fixed builds of Intel cards in Quartus 26.1: added missing pin locations and I/O standards on N6010, N5014, IA-420F, IA-440i, IA-860m, FB2CDG1, DK-DEV-1SDX-P and PD-FALCON cards.
+- cards: Fixed the PCIE_PERST_N pin assignment on FB2CDG1 card, which stopped the Quartus 26.1 fitter.
+- cards: Fixed A2700 card rejecting its default 1xGen5x16 PCIe configuration.
+- cards: Fixed failing timing on FB2CDG1 card by adding F-Tile clock groups for all Ethernet modes.
 - cocotb: Fixed a write of a whole vector being lost when the bits of the vector are written in the same time step in SignalProxy of cocotbext.
+- cocotb: Fixed SignalProxy of cocotbext writing the whole array instead of the selected element and failing on array signals without array_idx.
+- cocotb: Fixed edge triggers of cocotbext failing on undriven signals and blocking other triggers on the same signal.
+- cocotb: Fixed MVB and MFB buses of cocotbext overwriting each other's transfer function.
 - cocotb: Fixed the loss of the first word of a ModularBusDriver that starts in a time step with a rising edge of another clock in cocotbext.
 - cocotb: Fixed bus signals of drivers with the same bus name in different hierarchy instances resolving to the first instance.
 - cocotb: Fixed MFBDriver not following the rate of EthernetRateLimiter and ItemRateLimiter.
+- cocotb: Fixed MFBDriver in cocotbext setting SRC_RDY in words without frame data.
+- cocotb: Fixed the order of custom byte enable bits in align_request of cocotbext.
+- comp: Fixed CNT_MULTI_MEMX adding a pending increment to another channel's value when a reset was requested without a read.
 - comp: Fixed the simulation of MFB_TRANSFORMER failing on a frame when META_WIDTH is 0.
 - comp: Fixed AXIS_ETH_PARSER reading the TCP NS flag from the data offset field.
 - comp: Fixed AXIS_ETH_PARSER returning headers of other packets after a packet whose header offset was after the packet end.
@@ -58,6 +100,21 @@ and this project uses [Calendar Versioning](https://calver.org/) (YYYY.MM.MICRO)
 - comp: Fixed data duplication in MFB_FORK (register version) when RX_SRC_RDY fell or RX data changed while RX_DST_RDY was not set.
 - comp: Fixed data duplication in MVB_SPLIT when RX_SRC_RDY fell while RX_DST_RDY was not set.
 - comp: Fixed corrupted frames in MFB2AXI (REGIONS = 1, REGION_SIZE > 1, without input PIPE) when RX_SRC_RDY fell or RX data changed while RX_DST_RDY was not set.
+- comp: Fixed MFB_CHECKSUM_L3L4 reporting correct packets as bad when the L4 checksum sum is 0x0000.
+- comp: Fixed MFB_CHECKSUM_L3L4 replacing the L4 checksum 0x0000 by 0xFFFF for other protocols than UDP.
+- comp: Fixed MFB_PACKET_DELAYER dropping packets when more regions held a start of packet.
+- comp: Fixed MFB_FRAME_MASKER not marking a frame as whole when it starts and ends in the same block.
+- comp: Fixed a deadlock between the outputs of MFB_SWITCH_SIMPLE.
+- comp: Fixed PCIE_MFB2AVST not following the R-Tile TX ready rules (new generic READY_LATENCY).
+- comp: Fixed PCIE_CQ_AXI2MFB setting the first and last DW byte enables of all MI requests to zero on UltraScale+ and Versal 512b without straddling.
+- core: Fixed TX path getting stuck and RX receiving errored frames in E-Tile 10G/25G network module after the TX PLL lock loss of the clock master channel (e.g. PMA loopback switching on channel 0).
+- core: Fixed Device Tree generation and MI access of the second PCIe endpoint with PCIE_CORE_DEBUG_ENABLE.
+- core: Fixed a deadlock between the mergers of APP_BIFLOW_SIMPLE with more input and output streams.
+- core: Fixed R-Tile PCIe IP generation in Quartus 26.1, which needs a new parameter to enable CII.
+- uvm: Fixed tuser positions of the 256b CQ last_be and of the is_sop/is_eop pointers without straddling in the PCIE_AXI agent.
+- uvm: Fixed the UVM nfb_driver hanging on the LockSession call of nfb-framework 6.32 and newer.
+- uvm: Fixed the app_uvm scoreboard reporting success when a comparator found a mismatch.
+- uvm: Fixed the PCIE_AVST monitor reporting an error for a TLP after a region without VALID.
 
 ## [2026.9.0] - 2026-09-30
 
