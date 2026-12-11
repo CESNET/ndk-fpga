@@ -98,11 +98,7 @@ Waveform GUI)"), which covers both the component-level and top-level-sim variant
     Multiple Generic Combinations" section in `.agents/skills/ndk-cocotb-ver/SKILL.md`.
 - Changed Verilog/SystemVerilog? `python3 tests/verible/verible_runner.py` (rules/
   exclusions in `tests/verible/`).
-- Commit messages follow Conventional Commits (`type(scope): summary`, e.g.
-  `fix(pcie-pkt_reader): ...`), enforced by commitlint; scope is usually the
-  component/module name. User-facing changes also belong in `CHANGELOG.md` under
-  `[Unreleased]`, grouped by area (`build:`, `ci:`, `cocotb:`, `comp:`, ...) — match
-  existing entries' phrasing.
+- Commit messages, `CHANGELOG.md` and `UPGRADE.md`: follow `CONTRIBUTING.md`.
 
 ## Building/synthesizing firmware
 
