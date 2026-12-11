@@ -8,7 +8,14 @@
 
 This repository contains FPGA part of the Network Development Kit (NDK) for FPGA acceleration cards. The NDK allows users to quickly and easily develop FPGA-accelerated network applications. The NDK is optimized for high throughput and scalability: it scales from 10G to 400G Ethernet, depending on the target card (see the table below). The NDK-based Minimal (reference) application is also included in this (NDK-FPGA) repository.
 
-The NDK-based Minimal application is a simple example of how to build an FPGA application using the NDK. It can also be a starting point for your NDK-based application. The NDK-based Minimal application does not process network packets in any way; it only sends and receives them. If the DMA IP is enabled, then it forwards the network packets to the computer memory. You can find more detailed information in [the NDK-FPGA documentation (devel branch) here](https://cesnet.github.io/ndk-fpga/devel/).
+Key features:
+
+- Ethernet up to 2x 400G and PCIe up to Gen5 x16 per card.
+- More than 15 supported FPGA cards with AMD and Intel FPGAs.
+- Open-source DMA Calypte with throughput up to 100 Gbps; DMA Medusa with throughput up to 400 Gbps is available through our partners.
+- Measured throughput of Ethernet and DMA is in the [Performance report](https://cesnet.github.io/ndk-fpga/devel/ndk_core/doc/performance.html).
+
+The NDK-based Minimal application is a simple example of how to build an FPGA application using the NDK. It can also be a starting point for your NDK-based application. The NDK-based Minimal application does not process network packets in any way; it only sends and receives them. If the DMA IP is enabled, then it forwards the network packets to the computer memory. The repository also contains the [DRAM Packet Capture application](apps/dram_pkt_capture/readme.rst) for the N6010 card, which stores network packets in DDR memory before DMA. You can find more detailed information in [the NDK-FPGA documentation (devel branch) here](https://cesnet.github.io/ndk-fpga/devel/).
 
 **Please note that some integrated IP (e.g. DMA Medusa IP) are not part of the open-source NDK-FPGA. These IPs can only be obtained through our partners, [see the section Partners](#partners).**
 
@@ -19,7 +26,7 @@ Before you get started, there are a few requirements that you need to have.
 ### Requirements and supported FPGA cards
 
 - To build the FPGA firmware, you must have installed the **Intel Quartus Prime Pro 26.1** or the **Xilinx Vivado 2025.1** tool, depending on the target card (see the table below), including a valid license.
-- To run HDL verifications, we recommend using the **Questa Sim-64 2025.2** tool. Verification is based on UVM and [cocotb](https://www.cocotb.org/) (Python); Questa is the default simulator for both.
+- To run HDL verifications, we recommend using the **Questa Sim-64 2025.3** tool. Verification is based on UVM and [cocotb](https://www.cocotb.org/) (Python); Questa is the default simulator for both.
 - To control an FPGA card with an application based on the NDK framework, you also need:
     - [NDK Linux driver and SW tools](https://github.com/CESNET/ndk-sw). We recommend using the latest version; we try to maintain backward compatibility between the NDK-FPGA and NDK-SW versions, but it is not 100% guaranteed.
 - Supported FPGA cards in the NDK framework available as open-source:
@@ -89,10 +96,12 @@ The [NDK-FPGA documentation (devel branch) in chapter "How to start"](https://ce
 - `comp/`: reusable VHDL components and IP (bus infrastructure, DMA, PCIe, NIC, ...), often with their own verifications
 - `core/`: the NDK core (network/PCIe/DMA pipeline, MI address space and device tree), instantiated by every application
 - `apps/minimal/`: the NDK-based Minimal (reference) application, including firmware build Makefiles and tests
+- `apps/dram_pkt_capture/`: the DRAM Packet Capture application for the N6010 card
 - `cards/`: card-specific configuration, constraints and IP
 - `build/`: shared Tcl/Make build system scripts
 - `doc/`: sources of the Sphinx-based documentation
 - `python/`: Python packages used by verifications and tools
+- `tests/`: scripts of the CI checks, which run on GitLab and GitHub
 - `extra/`: integration points for closed-source IP (private Git submodules)
 
 ## Documentation
@@ -124,6 +133,10 @@ The output is in the `doc/build/index.html` file.
 - Issues with the Linux driver and SW tools: use [GitHub Issues of NDK-SW](https://github.com/CESNET/ndk-sw/issues).
 
 For professional (paid) support, see the [Partners](#partners) section.
+
+## Contributing
+
+We accept contributions as GitHub pull requests. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first; it describes the rules for commits and the checks that run on each pull request.
 
 ## Partners
 
