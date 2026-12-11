@@ -1,0 +1,67 @@
+name: check
+
+# Runs the same code style and commit message checks as the GitLab CI
+# (tests/ci/check.gitlab-ci.yaml).
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  editorconfig:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD:/check" -w /check --entrypoint editorconfig-checker mstruebing/editorconfig-checker
+
+  shebang:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh tests/ci/shebang_check.sh
+
+  pycodestyle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          source env.sh
+          pip install uv
+          uv pip install --system -r python/ofm/pyproject.toml --extra test
+          mypy python/ofm --config-file=python/ofm/pyproject.toml --install-types --non-interactive
+          sh tests/ci/pycodestyle.sh
+
+  commitlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npm install --save-dev @commitlint/config-conventional @commitlint/cli
+      - run: sh tests/ci/commitlint.sh "$BASE_SHA" "$HEAD_SHA"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+  vhdlcodestyle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r tests/ci/requirements.txt
+      - run: bash tests/ci/vsg_check.sh
+
+  veriblelint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo sh tests/verible/install.sh
+      - run: python3 tests/verible/verible_runner.py
