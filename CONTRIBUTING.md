@@ -101,6 +101,21 @@ The other install commands are in `.github/workflows/check.yml`.
 NDK-FPGA uses the BSD 3-Clause License (see `LICENSE`).
 Your contributions are under the same license.
 
+Start every new source file with a header that contains the SPDX license identifier.
+Use the comment style of the language, for example in VHDL:
+
+```vhdl
+-- fifox.vhd: Universal FIFO memory
+-- Copyright (C) <year> <copyright holder>
+-- Author(s): <name> <e-mail>
+--
+-- SPDX-License-Identifier: BSD-3-Clause
+```
+
+Code taken from other sources can be added only with the approval of a maintainer.
+Keep the original license header of such code.
+Add the code to the list "Modules/files taken from other sources" in `README.md`.
+
 ## For maintainers: taking over a PR
 
 Copy the approved PR to a GitLab branch and open a merge request (MR) to `devel`:
