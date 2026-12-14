@@ -203,6 +203,9 @@ options (like frame length) accessible over the MI.</p>
 <li><p>0x28 - SRC IP address mask register</p></li>
 <li><p>0x2C - Flow control (source IP address mode)</p></li>
 </ul>
+<p>The MAC address registers hold the address as a number. Its most significant byte is
+the first byte on the wire. E.g. 00:11:17:60:00:00 is 0x0011 in the high and 0x17600000
+in the low register.</p>
 <p><strong>Register format</strong></p>
 <ul class="simple">
 <li><p>Channel increment register (0x08):</p></li>
@@ -258,7 +261,9 @@ NOTE: Does not work with USE_PACP_ARCH set to true</p>
 <li><p>random     : 1 = the index goes through a pseudo-random function.</p></li>
 <li><p>burst_log2 : 2^burst_log2 consecutive packets get the same index.</p></li>
 </ul>
-<p>The source IP address mask (0x28) is applied last.
+<p>The source IP address mask (0x28) is applied last. The masked address is a number, the
+same as the MAC addresses: its most significant byte is the first byte on the wire, e.g.
+index 1 is 0.0.0.1 and the mask 0x000000FF changes only the last byte.
 With per_pkt = 1, random = 0 and the mask set to 2^k-1, each window of
 2^k * 2^burst_log2 packets contains each of the 2^k addresses.
 With random = 1, a window of 2^k * 2^burst_log2 packets contains about 63 % of the addresses.

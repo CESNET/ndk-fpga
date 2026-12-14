@@ -58,6 +58,7 @@
 <p class="caption" role="heading"><span class="caption-text">Applications</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../app-minimal.html">Minimal NDK application</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ndk_apps/dram_pkt_capture/readme.html">DRAM Packet Capture application</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../top_level_simulation.html">Top-Level Simulation using cocotb</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reusable Modules Library</span></p>
@@ -126,6 +127,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../ndk_cards/silicom/fb4cgg3/readme.html">Silicom fb4CGg3&#64;VU9P</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ndk_cards/silicom/fb2cghh/readme.html">Silicom fb2CGhh&#64;KU15P</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ndk_cards/silicom/n6010/readme.html">Silicom N6010</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ndk_cards/silicom/n5014/readme.html">Silicom N5014</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ndk_cards/silicom/fb2cdg1/readme.html">Silicom fb2CDg1&#64;AGM39D-2</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ndk_cards/bittware/ia-420f/readme.html">Bittware IA-420F</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ndk_cards/bittware/ia-440i/readme.html">Bittware IA-440I</a></li>
@@ -786,7 +788,9 @@ is enabled on all AMD cards whose measurements we provide. The latency is always
 -&gt; Host (HFH)</em>, or <em>FPGA -&gt; F2H Controller -&gt; Host -&gt; H2F Controller -&gt; FPGA (FHF)</em>, which will be
 denoted for specific results. Every time the data are looped back, either in the Host for the FHF path
 or in the FPGA for the HFH path, the loopback is established with the shortest path possible (E.g., for the
-HFH to directly connect <em>USR_TX_MFB</em> to the <em>USR_RX_MFB</em> interface).</p>
+HFH to directly connect <em>USR_TX_MFB</em> to the <em>USR_RX_MFB</em> interface).
+The test core in the DMA wrapper contains an MFB loopback for the HFH path.
+The firmware contains the test core only when <code class="docutils literal notranslate"><span class="pre">DMA_DEBUG_ENABLE</span></code> is set to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
 <section id="amd-fpga-gen3x8">
 <h3>AMD FPGA Gen3x8<a class="headerlink" href="#amd-fpga-gen3x8" title="Link to this heading"></a></h3>
 <ul>
