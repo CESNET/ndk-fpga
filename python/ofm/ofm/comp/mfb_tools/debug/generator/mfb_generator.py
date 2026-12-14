@@ -204,7 +204,7 @@ class MfbGenerator(nfb.BaseComp):
         Returned value is six bytes in the little-endian format.
         For other formats use the convert_bytes2mac() method.
         """
-        return self._comp.read(self._REG_DST_MAC_LOW, 6)
+        return self._mac_from_reg(self._comp.read(self._REG_DST_MAC_LOW, 6))
 
     @dst_mac_address.setter
     def dst_mac_address(self, dmac: bytes) -> None:
@@ -215,7 +215,7 @@ class MfbGenerator(nfb.BaseComp):
         """
         if len(dmac) != 6:
             raise ValueError(f"MAC address must be 6 bytes long (got {len(dmac)})!")
-        self._comp.write(self._REG_DST_MAC_LOW, dmac)
+        self._comp.write(self._REG_DST_MAC_LOW, self._mac_to_reg(dmac))
 
     @property
     def src_mac_address(self) -> bytes:
@@ -224,7 +224,7 @@ class MfbGenerator(nfb.BaseComp):
         Returned value is six bytes in the little-endian format.
         For other formats use the convert_bytes2mac() method.
         """
-        return self._comp.read(self._REG_SRC_MAC_LOW, 6)
+        return self._mac_from_reg(self._comp.read(self._REG_SRC_MAC_LOW, 6))
 
     @src_mac_address.setter
     def src_mac_address(self, smac: bytes) -> None:
@@ -235,7 +235,26 @@ class MfbGenerator(nfb.BaseComp):
         """
         if len(smac) != 6:
             raise ValueError(f"MAC address must be 6 bytes long (got {len(smac)})!")
-        self._comp.write(self._REG_SRC_MAC_LOW, smac)
+        self._comp.write(self._REG_SRC_MAC_LOW, self._mac_to_reg(smac))
+
+    @property
+    def _mac_reg_number(self) -> bool:
+        """The MAC registers hold the address as a number (version 4 and newer).
+
+        The generator sends the most significant byte of the number first, so the bytes of
+        the address, the last byte on the wire first as the properties take them, go to the
+        registers as they are. Older versions send the register bytes in the order of their
+        addresses, so they take the address in the wire order.
+        """
+        return self._node.get_property("version").value >= 4
+
+    def _mac_to_reg(self, mac: bytes) -> bytes:
+        """Get the register bytes of a little-endian MAC address for this generator version."""
+        return mac if self._mac_reg_number else mac[::-1]
+
+    def _mac_from_reg(self, reg: bytes) -> bytes:
+        """Get the little-endian MAC address from the register bytes of this generator version."""
+        return reg if self._mac_reg_number else reg[::-1]
 
     @staticmethod
     def convert_bytes2mac(mac: bytes, sep: str = "") -> Any:
@@ -314,14 +333,21 @@ class MfbGenerator(nfb.BaseComp):
     # ################
     @property
     def src_ip_address_mask(self) -> int:
-        """Get the mask of the generated SRC IP address."""
+        """Get the mask of the generated SRC IP address.
+
+        Since version 4 the masked address is a number whose most significant byte is the
+        first byte on the wire, the same as the MAC addresses: the index 1 is 0.0.0.1 and the
+        mask 0xFF changes only the last byte. Older versions put bits 7:0 first on the wire:
+        the index 1 is 1.0.0.0 and the mask 0xFF changes the first byte. The swap cannot be
+        done in software there, the mask is applied to the index before the byte order.
+        """
         if self._node.get_property("version").value >= 2:
             return self._comp.read32(self._REG_SRC_IP_MASK)
         return 0
 
     @src_ip_address_mask.setter
     def src_ip_address_mask(self, mask: int) -> None:
-        """Set the mask to generate SRC IP address."""
+        """Set the mask to generate SRC IP address, see the getter for its byte order."""
         if self._node.get_property("version").value >= 2:
             self._comp.write32(self._REG_SRC_IP_MASK, mask)
         else:
@@ -359,7 +385,8 @@ class MfbGenerator(nfb.BaseComp):
             random: The index goes through a pseudo-random function.
             burst_log2: 2^burst_log2 consecutive packets get the same index.
 
-        The SRC IP address mask is applied last. With per_packet=True,
+        The SRC IP address mask is applied last, see src_ip_address_mask for the byte order
+        of the address. With per_packet=True,
         random=False and mask 2^k-1, each window of 2^k * 2^burst_log2 packets
         contains each of the 2^k addresses. With random=True, the generator
         selects the addresses as random values: a window of 2^k * 2^burst_log2

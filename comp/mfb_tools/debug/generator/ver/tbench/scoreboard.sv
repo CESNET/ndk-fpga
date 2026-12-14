@@ -26,12 +26,17 @@ class ScoreboardMonitorCbs extends MonitorCbs;
     // Value of the flow control register (0x2C) and of the SRC IP mask (0x28)
     bit [31:0] flowCtrl;
     bit [31:0] srcIpMask;
+    // Expected MAC addresses, first byte on the wire in bits 47:40
+    bit [47:0] dstMac;
+    bit [47:0] srcMac;
 
     function new ();
         cnt = 0;
         expPktLen = 0;
         flowCtrl = 0;
         srcIpMask = '1;
+        dstMac = 48'hFFFFFFFFFFFF;
+        srcMac = 48'h001117600000;
     endfunction
 
     virtual task post_rx(Transaction transaction, string inst);
@@ -49,7 +54,8 @@ class ScoreboardMonitorCbs extends MonitorCbs;
         if (flowCtrl[0]) begin
             idx = cnt >> flowCtrl[7:4];
             expSrcIp = (flowCtrl[1] ? flow_mix(idx) : idx) & srcIpMask;
-            srcIp = {mfbTrans.data[29], mfbTrans.data[28], mfbTrans.data[27], mfbTrans.data[26]};
+            // The register holds the address as a number, its most significant byte is the first on the wire.
+            srcIp = {mfbTrans.data[26], mfbTrans.data[27], mfbTrans.data[28], mfbTrans.data[29]};
             if (srcIp != expSrcIp) begin
                 $write("SRC IP address of packet %0d is 0x%08h, expected 0x%08h\n", cnt, srcIp, expSrcIp);
                 error = 1;
@@ -60,35 +66,15 @@ class ScoreboardMonitorCbs extends MonitorCbs;
 
         if (mfbTrans.data.size() != expPktLen)
             error = 1;
-        // verify SRC and DST MAC address
+        // verify DST and SRC MAC address, the first byte of each is its most significant one
         for(int j=0; j < 6; j++) begin
-            if(8'hFF != mfbTrans.data[j]) begin
+            if(dstMac[47-j*8 -: 8] != mfbTrans.data[j]) begin
                 $write("Byte %1d does not match\n", j);
                 error = 1;
-                break;
             end
-        end
-        if(8'h00 != mfbTrans.data[6]) begin
-            $write("Byte 6 does not match\n");
-            error = 1;
-        end
-        if(8'h11 != mfbTrans.data[7]) begin
-            $write("Byte 7 does not match\n");
-            error = 1;
-        end
-        if(8'h17 != mfbTrans.data[8]) begin
-            $write("Byte 8 does not match\n");
-            error = 1;
-        end
-        if(8'h60 != mfbTrans.data[9]) begin
-            $write("Byte 9 does not match\n");
-            error = 1;
-        end
-        for(int j=10; j < 12; j++) begin
-            if(8'h0 != mfbTrans.data[j]) begin
-                $write("Byte %1d does not match\n", j);
+            if(srcMac[47-j*8 -: 8] != mfbTrans.data[6+j]) begin
+                $write("Byte %1d does not match\n", 6+j);
                 error = 1;
-                break;
             end
         end
 
@@ -121,6 +107,11 @@ class Scoreboard;
     task setFlow(bit [31:0] flow_ctrl, bit [31:0] src_ip_mask);
         this.monitorCbs.flowCtrl = flow_ctrl;
         this.monitorCbs.srcIpMask = src_ip_mask;
+    endtask
+
+    task setMacs(bit [47:0] dst_mac, bit [47:0] src_mac);
+        this.monitorCbs.dstMac = dst_mac;
+        this.monitorCbs.srcMac = src_mac;
     endtask
 
     function longint getPktCounter();

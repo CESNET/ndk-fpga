@@ -604,7 +604,10 @@ begin
         flow_sip(i) <= flow_val_reg(to_integer(flow_sel(i))) when (flow_per_pkt = '1') else std_logic_vector(free_cnt + i);
 
         dip(i)   <= X"00000000";
-        sip(i)   <= flow_sip(i) and CTRL_SRC_IP_MASK;
+        -- the masked address is a number, its most significant byte is the first on the wire
+        sip_rev_g : for b in 0 to 4-1 generate
+            sip(i)((b+1)*8-1 downto b*8) <= flow_sip(i)(32-b*8-1 downto 32-(b+1)*8) and CTRL_SRC_IP_MASK(32-b*8-1 downto 32-(b+1)*8);
+        end generate;
         dport(i) <= X"0000";
         sport(i) <= X"0000";
 

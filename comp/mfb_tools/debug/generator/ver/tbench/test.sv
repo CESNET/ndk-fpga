@@ -164,6 +164,30 @@ program TEST (
         end
     endtask
 
+    // Writes the MAC address registers. Each holds the address as a number, its most
+    // significant byte is the first byte on the wire.
+    task setMacs(bit [47:0] dst_mac, bit [47:0] src_mac);
+        Mi32Transaction mi32Transaction ;
+        Mi32Driver      mi32Driver      ;
+        mi32Transaction = new();
+        mi32Driver      = new("Mi32 Driver", null, MI32);
+
+        mi32Transaction.rw      = 1;
+        mi32Transaction.be      = '1;
+        mi32Transaction.address = 32'h10;
+        mi32Transaction.data    = dst_mac[31:0];
+        mi32Driver.sendTransaction(mi32Transaction);
+        mi32Transaction.address = 32'h14;
+        mi32Transaction.data    = {16'h0, dst_mac[47:32]};
+        mi32Driver.sendTransaction(mi32Transaction);
+        mi32Transaction.address = 32'h18;
+        mi32Transaction.data    = src_mac[31:0];
+        mi32Driver.sendTransaction(mi32Transaction);
+        mi32Transaction.address = 32'h1C;
+        mi32Transaction.data    = {16'h0, src_mac[47:32]};
+        mi32Driver.sendTransaction(mi32Transaction);
+    endtask
+
     task checkPktCounter(int burst_mode_en, int burst_size);
         longint sc_pktcnt;
         bit [63:0] pktcnt;
@@ -289,6 +313,12 @@ program TEST (
         end
         setFlow(32'h0, '1);
         scoreboard.setFlow(32'h0, '1);
+
+        // Every byte of the addresses differs, so a reversed byte order shows.
+        $write("Test of the MAC addresses written by the software.\n");
+        setMacs(48'h001122334455, 48'h66778899AABB);
+        scoreboard.setMacs(48'h001122334455, 48'h66778899AABB);
+        test(64, 0, 64);
 
         $write("Verification finished successfully!\n");
         $stop();
