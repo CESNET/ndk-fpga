@@ -3,7 +3,7 @@
 Event Counter
 -------------
 
-The Event Counter is a debuging unit for receiving statistics of occurence frequency of a certain event.
+The Event Counter is a debugging unit for receiving statistics of occurrence frequency of a certain event.
 It is made accessible through MI interface using the Event Counter MI Wrapper.
 The MI address space consists of 4 addresses which are configured by the user as generics.
 
@@ -12,7 +12,7 @@ After this, the unit starts accumulting the number of events which occurs on the
 The number of maximum concurrent events in one cycle is defined by the ``MAX_CONCURRENT_EVENTS`` generic.
 When the end of the interval is reached, the counted number of events is propagated to output register together with the actual number of cycles in the interval.
 This value can be different from the value set by the user when the width of the cycles counter is set lower then the MI data width or when the newly set interval size has not been reached and the register contains an older value.
-It is thus recomended to read the number of cycles from this register as the actual correct refference to the number of counted events.
+It is thus recommended to read the number of cycles from this register as the actual correct reference to the number of counted events.
 
 Once a whole interval has been counted, the events counter and the cycles counter are reset and the counting automatically continues to the next interval.
 From the view of the user this means, that the values read from the output register can change all the time.
@@ -30,9 +30,9 @@ Architecture
 Capture feature
 ^^^^^^^^^^^^^^^
 
-Sometimes it is useful to be able to see the evolution of the event's occurence across time.
+Sometimes it is useful to be able to see the evolution of the event's occurrence across time.
 The user can read the output counter register to get the rough idea.
-(e.g. NOW events are occuring a lot. A second later there are none.)
+(e.g. NOW events are occurring a lot. A second later there are none.)
 However, this way the user is not able to read counted intervals exactly one after another.
 Many intervals can pass between 2 MI reads done from SW.
 For this reason the Event Counter contains a feature to capture consecutive counter results into a FIFO and read them afterwards.
